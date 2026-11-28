@@ -1,0 +1,17 @@
+--- a/build-logic/jvm/src/main/kotlin/build-logic.autoservice.gradle.kts	2026-11-28 15:32:54.954003732 +0000
++++ b/build-logic/jvm/src/main/kotlin/build-logic.autoservice.gradle.kts	2026-11-28 15:32:54.976890401 +0000
+@@ -27,7 +27,14 @@
+     compileOnlyApi("com.google.auto.service:auto-service-annotations")
+ }
+ 
++// kapt generates Java stubs for every Kotlin source set it is applied to, so it is limited to
++// the modules whose Kotlin sources need annotation processing. javac covers the Java sources elsewhere.
++val kotlinAnnotationProcessingProjects = setOf(":src:core", ":src:test-services")
++
+ plugins.withId("org.jetbrains.kotlin.jvm") {
++    if (project.path !in kotlinAnnotationProcessingProjects) {
++        return@withId
++    }
+     apply(plugin = "org.jetbrains.kotlin.kapt")
+ 
+     dependencies {

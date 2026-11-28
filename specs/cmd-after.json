@@ -1,0 +1,70 @@
+{
+ "label": "cmd-after",
+ "phases": [
+  {
+   "name": "clean",
+   "args": [
+    "clean",
+    "--max-workers=2",
+    "-PenableErrorprone=false",
+    "-Dorg.gradle.jvmargs=-Xms256m -Xmx1536m -XX:MaxMetaspaceSize=768m",
+    "--no-configuration-cache",
+    "--no-build-cache"
+   ]
+  },
+  {
+   "name": "check",
+   "args": [
+    "check",
+    "--continue",
+    "--max-workers=2",
+    "-PenableErrorprone=false",
+    "-Dorg.gradle.jvmargs=-Xms256m -Xmx1536m -XX:MaxMetaspaceSize=768m",
+    "--no-configuration-cache",
+    "--no-build-cache"
+   ]
+  },
+  {
+   "name": "dry-check",
+   "args": [
+    "check",
+    "--dry-run",
+    "--max-workers=2",
+    "-PenableErrorprone=false",
+    "-Dorg.gradle.jvmargs=-Xms256m -Xmx1536m -XX:MaxMetaspaceSize=768m",
+    "--no-configuration-cache",
+    "--no-build-cache"
+   ]
+  },
+  {
+   "name": "dry-build",
+   "args": [
+    "build",
+    "--dry-run",
+    "--max-workers=2",
+    "-PenableErrorprone=false",
+    "-Dorg.gradle.jvmargs=-Xms256m -Xmx1536m -XX:MaxMetaspaceSize=768m",
+    "--no-configuration-cache",
+    "--no-build-cache"
+   ]
+  },
+  {
+   "name": "dry-nobatch",
+   "args": [
+    "check",
+    "-x",
+    ":src:dist-check:batchTests",
+    "--dry-run",
+    "--max-workers=2",
+    "-PenableErrorprone=false",
+    "-Dorg.gradle.jvmargs=-Xms256m -Xmx1536m -XX:MaxMetaspaceSize=768m",
+    "--no-configuration-cache",
+    "--no-build-cache"
+   ]
+  },
+  {
+   "shell": "JAVA_HOME=$HOME/.gradle/jdks/eclipse_adoptium-21-amd64-linux.2 GRADLE_USER_HOME=$HOME/dev/jmeter-wt/build-perf-home ./gradlew --stop >/dev/null; sleep 15; ps -eo rss,args | grep '[b]uild-perf-home' | grep -c KotlinCompileDaemon > $HOME/dev/jmeter-wt/build-perf-results/kotlin-daemons-after-stop.txt; true"
+  }
+ ],
+ "timeout_s": 2400
+}

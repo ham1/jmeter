@@ -1,0 +1,33 @@
+{
+ "label": "c-base",
+ "phases": [
+  {
+   "name": "clean",
+   "args": [
+    "clean",
+    "--max-workers=2",
+    "--parallel",
+    "-Dorg.gradle.jvmargs=-Xms256m -Xmx1536m -XX:MaxMetaspaceSize=768m",
+    "-PenableErrorprone=false",
+    "--no-configuration-cache",
+    "--no-build-cache",
+    "-Pkotlin.compiler.execution.strategy=in-process"
+   ]
+  },
+  {
+   "name": "compile",
+   "args": [
+    "classes",
+    "testClasses",
+    "--max-workers=2",
+    "--parallel",
+    "-Dorg.gradle.jvmargs=-Xms256m -Xmx1536m -XX:MaxMetaspaceSize=768m",
+    "-PenableErrorprone=false",
+    "--no-configuration-cache",
+    "--no-build-cache",
+    "-Pkotlin.compiler.execution.strategy=in-process"
+   ]
+  }
+ ],
+ "timeout_s": 1800
+}

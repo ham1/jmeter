@@ -1,0 +1,90 @@
+diff --git a/build-logic/jvm/src/main/kotlin/build-logic.autoservice.gradle.kts b/build-logic/jvm/src/main/kotlin/build-logic.autoservice.gradle.kts
+index 0d72904a2..437835920 100644
+--- a/build-logic/jvm/src/main/kotlin/build-logic.autoservice.gradle.kts
++++ b/build-logic/jvm/src/main/kotlin/build-logic.autoservice.gradle.kts
+@@ -17,6 +17,7 @@
+ 
+ import com.github.vlsi.gradle.dsl.configureEach
+ import org.jetbrains.kotlin.gradle.tasks.Kapt
++import org.jetbrains.kotlin.gradle.tasks.KotlinJvmCompile
+ 
+ plugins {
+     id("java-library")
+@@ -27,7 +28,39 @@ dependencies {
+     compileOnlyApi("com.google.auto.service:auto-service-annotations")
+ }
+ 
++// kapt generates Java stubs for every Kotlin source set it is applied to, so it is limited to
++// the modules whose Kotlin sources need annotation processing. javac covers the Java sources elsewhere.
++val kotlinAnnotationProcessingProjects = setOf(":src:core", ":src:test-services")
++
++// Without kapt an annotated Kotlin class compiles but is never registered, so fail the build instead.
++// Matching the qualified name also covers import aliases.
++fun rejectUnprocessedKotlinAnnotations() {
++    val projectPath = project.path
++    tasks.configureEach<KotlinJvmCompile> {
++        doFirst {
++            val processed = Regex(
++                """com\.google\.auto\.service\.(AutoService\b|\*)""" +
++                    """|org\.apache\.logging\.log4j\.core\.config\.plugins\."""
++            )
++            val annotated = (this as KotlinJvmCompile).sources.files
++                .filter { it.extension == "kt" && processed.containsMatchIn(it.readText()) }
++            if (annotated.isNotEmpty()) {
++                throw GradleException(
++                    "These Kotlin sources use annotations that need kapt, which is not applied to $projectPath:\n" +
++                        annotated.joinToString("\n") { "  $it" } +
++                        "\nAdd \"$projectPath\" to kotlinAnnotationProcessingProjects in " +
++                        "build-logic/jvm/src/main/kotlin/build-logic.autoservice.gradle.kts"
++                )
++            }
++        }
++    }
++}
++
+ plugins.withId("org.jetbrains.kotlin.jvm") {
++    if (project.path !in kotlinAnnotationProcessingProjects) {
++        rejectUnprocessedKotlinAnnotations()
++        return@withId
++    }
+     apply(plugin = "org.jetbrains.kotlin.kapt")
+ 
+     dependencies {
+diff --git a/build-logic/jvm/src/main/kotlin/build-logic.dokka-javadoc.gradle.kts b/build-logic/jvm/src/main/kotlin/build-logic.dokka-javadoc.gradle.kts
+index 096cdc37f..817e3376b 100644
+--- a/build-logic/jvm/src/main/kotlin/build-logic.dokka-javadoc.gradle.kts
++++ b/build-logic/jvm/src/main/kotlin/build-logic.dokka-javadoc.gradle.kts
+@@ -38,7 +38,7 @@ dokka {
+ }
+ 
+ tasks.dokkaGeneratePublicationJavadoc {
+-    mustRunAfter("kaptKotlin")
++    mustRunAfter(tasks.matching { it.name == "kaptKotlin" })
+ }
+ 
+ val dokkaJar by tasks.registering(Jar::class) {
+diff --git a/build-logic/jvm/src/main/kotlin/build-logic.kotlin.gradle.kts b/build-logic/jvm/src/main/kotlin/build-logic.kotlin.gradle.kts
+index e554f83a4..cf477b840 100644
+--- a/build-logic/jvm/src/main/kotlin/build-logic.kotlin.gradle.kts
++++ b/build-logic/jvm/src/main/kotlin/build-logic.kotlin.gradle.kts
+@@ -30,7 +30,6 @@ plugins {
+     id("build-logic.test-base")
+     id("com.github.autostyle")
+     kotlin("jvm")
+-    kotlin("kapt") apply false
+ }
+ 
+ val String.v: String get() = rootProject.extra["$this.version"] as String
+diff --git a/src/core/build.gradle.kts b/src/core/build.gradle.kts
+index c7785a396..49b4fbe91 100644
+--- a/src/core/build.gradle.kts
++++ b/src/core/build.gradle.kts
+@@ -49,7 +49,7 @@ dependencies {
+     api("org.apache.logging.log4j:log4j-core") {
+         because("GuiLogEventAppender is using log4j-core to implement GUI-based log appender")
+     }
+-    kapt("org.apache.logging.log4j:log4j-core") {
++    "kapt"("org.apache.logging.log4j:log4j-core") {
+         because("Generates a plugin cache file for GuiLogEventAppender")
+     }
+     api("org.apache.logging.log4j:log4j-slf4j2-impl") {

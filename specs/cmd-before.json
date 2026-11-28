@@ -1,0 +1,31 @@
+{
+ "label": "cmd-before",
+ "phases": [
+  {
+   "name": "clean",
+   "args": [
+    "clean",
+    "--max-workers=2",
+    "-PenableErrorprone=false",
+    "-Dorg.gradle.jvmargs=-Xms256m -Xmx1536m -XX:MaxMetaspaceSize=768m",
+    "-Pkotlin.compiler.execution.strategy=in-process",
+    "--no-configuration-cache",
+    "--no-build-cache"
+   ]
+  },
+  {
+   "name": "check",
+   "args": [
+    "check",
+    "--continue",
+    "--max-workers=2",
+    "-PenableErrorprone=false",
+    "-Dorg.gradle.jvmargs=-Xms256m -Xmx1536m -XX:MaxMetaspaceSize=768m",
+    "-Pkotlin.compiler.execution.strategy=in-process",
+    "--no-configuration-cache",
+    "--no-build-cache"
+   ]
+  }
+ ],
+ "timeout_s": 2400
+}

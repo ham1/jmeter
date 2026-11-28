@@ -1,0 +1,31 @@
+{
+ "label": "c-kotlindaemon",
+ "phases": [
+  {
+   "name": "clean",
+   "args": [
+    "clean",
+    "--max-workers=2",
+    "--parallel",
+    "-Dorg.gradle.jvmargs=-Xms256m -Xmx1536m -XX:MaxMetaspaceSize=768m",
+    "-PenableErrorprone=false",
+    "--no-configuration-cache",
+    "--no-build-cache"
+   ]
+  },
+  {
+   "name": "compile",
+   "args": [
+    "classes",
+    "testClasses",
+    "--max-workers=2",
+    "--parallel",
+    "-Dorg.gradle.jvmargs=-Xms256m -Xmx1536m -XX:MaxMetaspaceSize=768m",
+    "-PenableErrorprone=false",
+    "--no-configuration-cache",
+    "--no-build-cache"
+   ]
+  }
+ ],
+ "timeout_s": 1800
+}

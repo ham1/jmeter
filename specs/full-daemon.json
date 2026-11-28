@@ -1,0 +1,106 @@
+{
+ "label": "full-daemon",
+ "phases": [
+  {
+   "name": "config-cold",
+   "args": [
+    "help",
+    "--max-workers=2",
+    "--parallel",
+    "-Dorg.gradle.jvmargs=-Xms256m -Xmx1536m -XX:MaxMetaspaceSize=768m",
+    "-PenableErrorprone=false",
+    "--no-configuration-cache",
+    "--no-build-cache"
+   ]
+  },
+  {
+   "name": "config-warm",
+   "args": [
+    "help",
+    "--max-workers=2",
+    "--parallel",
+    "-Dorg.gradle.jvmargs=-Xms256m -Xmx1536m -XX:MaxMetaspaceSize=768m",
+    "-PenableErrorprone=false",
+    "--no-configuration-cache",
+    "--no-build-cache"
+   ]
+  },
+  {
+   "name": "clean",
+   "args": [
+    "clean",
+    "--max-workers=2",
+    "--parallel",
+    "-Dorg.gradle.jvmargs=-Xms256m -Xmx1536m -XX:MaxMetaspaceSize=768m",
+    "-PenableErrorprone=false",
+    "--no-configuration-cache",
+    "--no-build-cache"
+   ]
+  },
+  {
+   "name": "compile",
+   "args": [
+    "classes",
+    "testClasses",
+    "--max-workers=2",
+    "--parallel",
+    "-Dorg.gradle.jvmargs=-Xms256m -Xmx1536m -XX:MaxMetaspaceSize=768m",
+    "-PenableErrorprone=false",
+    "--no-configuration-cache",
+    "--no-build-cache"
+   ]
+  },
+  {
+   "name": "style",
+   "args": [
+    "style",
+    "--max-workers=2",
+    "--parallel",
+    "-Dorg.gradle.jvmargs=-Xms256m -Xmx1536m -XX:MaxMetaspaceSize=768m",
+    "-PenableErrorprone=false",
+    "--no-configuration-cache",
+    "--no-build-cache"
+   ]
+  },
+  {
+   "name": "test",
+   "args": [
+    "test",
+    "--continue",
+    "--max-workers=2",
+    "--parallel",
+    "-Dorg.gradle.jvmargs=-Xms256m -Xmx1536m -XX:MaxMetaspaceSize=768m",
+    "-PenableErrorprone=false",
+    "--no-configuration-cache",
+    "--no-build-cache"
+   ]
+  },
+  {
+   "name": "check-rest",
+   "args": [
+    "check",
+    "--continue",
+    "--max-workers=2",
+    "--parallel",
+    "-Dorg.gradle.jvmargs=-Xms256m -Xmx1536m -XX:MaxMetaspaceSize=768m",
+    "-PenableErrorprone=false",
+    "--no-configuration-cache",
+    "--no-build-cache"
+   ]
+  },
+  {
+   "name": "check-noop",
+   "args": [
+    "check",
+    "--continue",
+    "--max-workers=2",
+    "--parallel",
+    "-Dorg.gradle.jvmargs=-Xms256m -Xmx1536m -XX:MaxMetaspaceSize=768m",
+    "-PenableErrorprone=false",
+    "--no-configuration-cache",
+    "--no-build-cache"
+   ]
+  }
+ ],
+ "timeout_s": 3600
+}

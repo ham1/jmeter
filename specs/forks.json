@@ -1,0 +1,87 @@
+{
+ "label": "forks",
+ "phases": [
+  {
+   "name": "setup",
+   "args": [
+    "classes",
+    "testClasses",
+    "--max-workers=2",
+    "--parallel",
+    "-Dorg.gradle.jvmargs=-Xms256m -Xmx1536m -XX:MaxMetaspaceSize=768m",
+    "-PenableErrorprone=false",
+    "--no-configuration-cache",
+    "--no-build-cache"
+   ]
+  },
+  {
+   "name": "test-w2-f1",
+   "args": [
+    "cleanTest",
+    "test",
+    "-I",
+    "$HOME/dev/jmeter-wt/build-perf-results/forks.gradle",
+    "-Dforks=1",
+    "--continue",
+    "--max-workers=2",
+    "--parallel",
+    "-Dorg.gradle.jvmargs=-Xms256m -Xmx1536m -XX:MaxMetaspaceSize=768m",
+    "-PenableErrorprone=false",
+    "--no-configuration-cache",
+    "--no-build-cache"
+   ]
+  },
+  {
+   "name": "test-w2-f2",
+   "args": [
+    "cleanTest",
+    "test",
+    "-I",
+    "$HOME/dev/jmeter-wt/build-perf-results/forks.gradle",
+    "-Dforks=2",
+    "--continue",
+    "--max-workers=2",
+    "--parallel",
+    "-Dorg.gradle.jvmargs=-Xms256m -Xmx1536m -XX:MaxMetaspaceSize=768m",
+    "-PenableErrorprone=false",
+    "--no-configuration-cache",
+    "--no-build-cache"
+   ]
+  },
+  {
+   "name": "test-w4-f1",
+   "args": [
+    "cleanTest",
+    "test",
+    "-I",
+    "$HOME/dev/jmeter-wt/build-perf-results/forks.gradle",
+    "-Dforks=1",
+    "--continue",
+    "--max-workers=4",
+    "--parallel",
+    "-Dorg.gradle.jvmargs=-Xms256m -Xmx1536m -XX:MaxMetaspaceSize=768m",
+    "-PenableErrorprone=false",
+    "--no-configuration-cache",
+    "--no-build-cache"
+   ]
+  },
+  {
+   "name": "test-w4-f4",
+   "args": [
+    "cleanTest",
+    "test",
+    "-I",
+    "$HOME/dev/jmeter-wt/build-perf-results/forks.gradle",
+    "-Dforks=4",
+    "--continue",
+    "--max-workers=4",
+    "--parallel",
+    "-Dorg.gradle.jvmargs=-Xms256m -Xmx1536m -XX:MaxMetaspaceSize=768m",
+    "-PenableErrorprone=false",
+    "--no-configuration-cache",
+    "--no-build-cache"
+   ]
+  }
+ ],
+ "timeout_s": 2400
+}

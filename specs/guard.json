@@ -1,0 +1,71 @@
+{
+ "label": "guard",
+ "phases": [
+  {
+   "name": "unchanged-code",
+   "args": [
+    "classes",
+    "testClasses",
+    "--max-workers=2",
+    "--parallel",
+    "-Dorg.gradle.jvmargs=-Xms256m -Xmx1536m -XX:MaxMetaspaceSize=768m",
+    "-PenableErrorprone=false",
+    "--no-configuration-cache",
+    "--no-build-cache",
+    "-Pkotlin.compiler.execution.strategy=in-process"
+   ]
+  },
+  {
+   "shell": "mkdir -p src/components/src/main/kotlin/org/apache/jmeter/zz && cat > src/components/src/main/kotlin/org/apache/jmeter/zz/ZzGuardProbe.kt <<'KT'\npackage org.apache.jmeter.zz\n\nimport com.google.auto.service.AutoService\n\n@AutoService(Runnable::class)\n\npublic class ZzGuardProbe : Runnable {\n    public override fun run() {}\n}\nKT\n"
+  },
+  {
+   "name": "main-annotated",
+   "args": [
+    ":src:components:compileKotlin",
+    "--max-workers=2",
+    "--parallel",
+    "-Dorg.gradle.jvmargs=-Xms256m -Xmx1536m -XX:MaxMetaspaceSize=768m",
+    "-PenableErrorprone=false",
+    "--no-configuration-cache",
+    "--no-build-cache",
+    "-Pkotlin.compiler.execution.strategy=in-process"
+   ]
+  },
+  {
+   "shell": "rm -rf src/components/src/main/kotlin/org/apache/jmeter/zz"
+  },
+  {
+   "shell": "mkdir -p src/components/src/test/kotlin/org/apache/jmeter/zz && cat > src/components/src/test/kotlin/org/apache/jmeter/zz/ZzGuardProbe.kt <<'KT'\npackage org.apache.jmeter.zz\n\nimport com.google.auto.service.AutoService as Register\n\n@Register(Runnable::class)\n\npublic class ZzGuardProbe : Runnable {\n    public override fun run() {}\n}\nKT\n"
+  },
+  {
+   "name": "test-alias",
+   "args": [
+    ":src:components:compileTestKotlin",
+    "--max-workers=2",
+    "--parallel",
+    "-Dorg.gradle.jvmargs=-Xms256m -Xmx1536m -XX:MaxMetaspaceSize=768m",
+    "-PenableErrorprone=false",
+    "--no-configuration-cache",
+    "--no-build-cache",
+    "-Pkotlin.compiler.execution.strategy=in-process"
+   ]
+  },
+  {
+   "shell": "rm -rf src/components/src/test/kotlin/org/apache/jmeter/zz"
+  },
+  {
+   "name": "probe-removed",
+   "args": [
+    "classes",
+    "testClasses",
+    "--max-workers=2",
+    "--parallel",
+    "-Dorg.gradle.jvmargs=-Xms256m -Xmx1536m -XX:MaxMetaspaceSize=768m",
+    "-PenableErrorprone=false",
+    "--no-configuration-cache",
+    "--no-build-cache",
+    "-Pkotlin.compiler.execution.strategy=in-process"
+   ]
+  }
+ ]
+}

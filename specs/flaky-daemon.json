@@ -1,0 +1,139 @@
+{
+ "label": "flaky-daemon",
+ "phases": [
+  {
+   "name": "setup",
+   "args": [
+    "classes",
+    "testClasses",
+    "--max-workers=2",
+    "--parallel",
+    "-Dorg.gradle.jvmargs=-Xms256m -Xmx1536m -XX:MaxMetaspaceSize=768m",
+    "-PenableErrorprone=false",
+    "--no-configuration-cache",
+    "--no-build-cache"
+   ]
+  },
+  {
+   "name": "run-1",
+   "args": [
+    ":src:core:test",
+    "--rerun",
+    "--tests",
+    "org.apache.jmeter.samplers.TestSampleResult",
+    "--max-workers=2",
+    "--parallel",
+    "-Dorg.gradle.jvmargs=-Xms256m -Xmx1536m -XX:MaxMetaspaceSize=768m",
+    "-PenableErrorprone=false",
+    "--no-configuration-cache",
+    "--no-build-cache"
+   ]
+  },
+  {
+   "name": "run-2",
+   "args": [
+    ":src:core:test",
+    "--rerun",
+    "--tests",
+    "org.apache.jmeter.samplers.TestSampleResult",
+    "--max-workers=2",
+    "--parallel",
+    "-Dorg.gradle.jvmargs=-Xms256m -Xmx1536m -XX:MaxMetaspaceSize=768m",
+    "-PenableErrorprone=false",
+    "--no-configuration-cache",
+    "--no-build-cache"
+   ]
+  },
+  {
+   "name": "run-3",
+   "args": [
+    ":src:core:test",
+    "--rerun",
+    "--tests",
+    "org.apache.jmeter.samplers.TestSampleResult",
+    "--max-workers=2",
+    "--parallel",
+    "-Dorg.gradle.jvmargs=-Xms256m -Xmx1536m -XX:MaxMetaspaceSize=768m",
+    "-PenableErrorprone=false",
+    "--no-configuration-cache",
+    "--no-build-cache"
+   ]
+  },
+  {
+   "name": "run-4",
+   "args": [
+    ":src:core:test",
+    "--rerun",
+    "--tests",
+    "org.apache.jmeter.samplers.TestSampleResult",
+    "--max-workers=2",
+    "--parallel",
+    "-Dorg.gradle.jvmargs=-Xms256m -Xmx1536m -XX:MaxMetaspaceSize=768m",
+    "-PenableErrorprone=false",
+    "--no-configuration-cache",
+    "--no-build-cache"
+   ]
+  },
+  {
+   "name": "run-5",
+   "args": [
+    ":src:core:test",
+    "--rerun",
+    "--tests",
+    "org.apache.jmeter.samplers.TestSampleResult",
+    "--max-workers=2",
+    "--parallel",
+    "-Dorg.gradle.jvmargs=-Xms256m -Xmx1536m -XX:MaxMetaspaceSize=768m",
+    "-PenableErrorprone=false",
+    "--no-configuration-cache",
+    "--no-build-cache"
+   ]
+  },
+  {
+   "name": "run-6",
+   "args": [
+    ":src:core:test",
+    "--rerun",
+    "--tests",
+    "org.apache.jmeter.samplers.TestSampleResult",
+    "--max-workers=2",
+    "--parallel",
+    "-Dorg.gradle.jvmargs=-Xms256m -Xmx1536m -XX:MaxMetaspaceSize=768m",
+    "-PenableErrorprone=false",
+    "--no-configuration-cache",
+    "--no-build-cache"
+   ]
+  },
+  {
+   "name": "run-7",
+   "args": [
+    ":src:core:test",
+    "--rerun",
+    "--tests",
+    "org.apache.jmeter.samplers.TestSampleResult",
+    "--max-workers=2",
+    "--parallel",
+    "-Dorg.gradle.jvmargs=-Xms256m -Xmx1536m -XX:MaxMetaspaceSize=768m",
+    "-PenableErrorprone=false",
+    "--no-configuration-cache",
+    "--no-build-cache"
+   ]
+  },
+  {
+   "name": "run-8",
+   "args": [
+    ":src:core:test",
+    "--rerun",
+    "--tests",
+    "org.apache.jmeter.samplers.TestSampleResult",
+    "--max-workers=2",
+    "--parallel",
+    "-Dorg.gradle.jvmargs=-Xms256m -Xmx1536m -XX:MaxMetaspaceSize=768m",
+    "-PenableErrorprone=false",
+    "--no-configuration-cache",
+    "--no-build-cache"
+   ]
+  }
+ ],
+ "timeout_s": 1800
+}

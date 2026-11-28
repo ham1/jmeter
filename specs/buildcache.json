@@ -1,0 +1,60 @@
+{
+ "label": "buildcache",
+ "phases": [
+  {
+   "name": "clean",
+   "args": [
+    "clean",
+    "--max-workers=2",
+    "--parallel",
+    "-Dorg.gradle.jvmargs=-Xms256m -Xmx1536m -XX:MaxMetaspaceSize=768m",
+    "-PenableErrorprone=false",
+    "--no-configuration-cache",
+    "--build-cache",
+    "-Pkotlin.compiler.execution.strategy=in-process"
+   ]
+  },
+  {
+   "name": "populate",
+   "args": [
+    "classes",
+    "testClasses",
+    "--max-workers=2",
+    "--parallel",
+    "-Dorg.gradle.jvmargs=-Xms256m -Xmx1536m -XX:MaxMetaspaceSize=768m",
+    "-PenableErrorprone=false",
+    "--no-configuration-cache",
+    "--build-cache",
+    "-Pkotlin.compiler.execution.strategy=in-process"
+   ]
+  },
+  {
+   "name": "clean2",
+   "args": [
+    "clean",
+    "--max-workers=2",
+    "--parallel",
+    "-Dorg.gradle.jvmargs=-Xms256m -Xmx1536m -XX:MaxMetaspaceSize=768m",
+    "-PenableErrorprone=false",
+    "--no-configuration-cache",
+    "--build-cache",
+    "-Pkotlin.compiler.execution.strategy=in-process"
+   ]
+  },
+  {
+   "name": "from-cache",
+   "args": [
+    "classes",
+    "testClasses",
+    "--max-workers=2",
+    "--parallel",
+    "-Dorg.gradle.jvmargs=-Xms256m -Xmx1536m -XX:MaxMetaspaceSize=768m",
+    "-PenableErrorprone=false",
+    "--no-configuration-cache",
+    "--build-cache",
+    "-Pkotlin.compiler.execution.strategy=in-process"
+   ]
+  }
+ ],
+ "timeout_s": 1800
+}

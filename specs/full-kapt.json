@@ -1,0 +1,114 @@
+{
+ "label": "full-kapt",
+ "phases": [
+  {
+   "name": "config-cold",
+   "args": [
+    "help",
+    "--max-workers=2",
+    "--parallel",
+    "-Dorg.gradle.jvmargs=-Xms256m -Xmx1536m -XX:MaxMetaspaceSize=768m",
+    "-PenableErrorprone=false",
+    "--no-configuration-cache",
+    "--no-build-cache",
+    "-Pkotlin.compiler.execution.strategy=in-process"
+   ]
+  },
+  {
+   "name": "config-warm",
+   "args": [
+    "help",
+    "--max-workers=2",
+    "--parallel",
+    "-Dorg.gradle.jvmargs=-Xms256m -Xmx1536m -XX:MaxMetaspaceSize=768m",
+    "-PenableErrorprone=false",
+    "--no-configuration-cache",
+    "--no-build-cache",
+    "-Pkotlin.compiler.execution.strategy=in-process"
+   ]
+  },
+  {
+   "name": "clean",
+   "args": [
+    "clean",
+    "--max-workers=2",
+    "--parallel",
+    "-Dorg.gradle.jvmargs=-Xms256m -Xmx1536m -XX:MaxMetaspaceSize=768m",
+    "-PenableErrorprone=false",
+    "--no-configuration-cache",
+    "--no-build-cache",
+    "-Pkotlin.compiler.execution.strategy=in-process"
+   ]
+  },
+  {
+   "name": "compile",
+   "args": [
+    "classes",
+    "testClasses",
+    "--max-workers=2",
+    "--parallel",
+    "-Dorg.gradle.jvmargs=-Xms256m -Xmx1536m -XX:MaxMetaspaceSize=768m",
+    "-PenableErrorprone=false",
+    "--no-configuration-cache",
+    "--no-build-cache",
+    "-Pkotlin.compiler.execution.strategy=in-process"
+   ]
+  },
+  {
+   "name": "style",
+   "args": [
+    "style",
+    "--max-workers=2",
+    "--parallel",
+    "-Dorg.gradle.jvmargs=-Xms256m -Xmx1536m -XX:MaxMetaspaceSize=768m",
+    "-PenableErrorprone=false",
+    "--no-configuration-cache",
+    "--no-build-cache",
+    "-Pkotlin.compiler.execution.strategy=in-process"
+   ]
+  },
+  {
+   "name": "test",
+   "args": [
+    "test",
+    "--continue",
+    "--max-workers=2",
+    "--parallel",
+    "-Dorg.gradle.jvmargs=-Xms256m -Xmx1536m -XX:MaxMetaspaceSize=768m",
+    "-PenableErrorprone=false",
+    "--no-configuration-cache",
+    "--no-build-cache",
+    "-Pkotlin.compiler.execution.strategy=in-process"
+   ]
+  },
+  {
+   "name": "check-rest",
+   "args": [
+    "check",
+    "--continue",
+    "--max-workers=2",
+    "--parallel",
+    "-Dorg.gradle.jvmargs=-Xms256m -Xmx1536m -XX:MaxMetaspaceSize=768m",
+    "-PenableErrorprone=false",
+    "--no-configuration-cache",
+    "--no-build-cache",
+    "-Pkotlin.compiler.execution.strategy=in-process"
+   ]
+  },
+  {
+   "name": "check-noop",
+   "args": [
+    "check",
+    "--continue",
+    "--max-workers=2",
+    "--parallel",
+    "-Dorg.gradle.jvmargs=-Xms256m -Xmx1536m -XX:MaxMetaspaceSize=768m",
+    "-PenableErrorprone=false",
+    "--no-configuration-cache",
+    "--no-build-cache",
+    "-Pkotlin.compiler.execution.strategy=in-process"
+   ]
+  }
+ ],
+ "timeout_s": 3600
+}

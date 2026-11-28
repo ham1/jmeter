@@ -1,0 +1,185 @@
+{
+ "src/components main services/org.apache.jmeter.gui.action.Command": [
+  "org.apache.jmeter.gui.action.ExportTransactionAndSamplerNames"
+ ],
+ "src/components main services/org.apache.jmeter.gui.plugin.MenuCreator": [
+  "org.apache.jmeter.gui.action.ExportTransactionAndSamplerNames"
+ ],
+ "src/components main services/org.apache.jmeter.visualizers.RequestView": [
+  "org.apache.jmeter.visualizers.RequestViewRaw"
+ ],
+ "src/components main services/org.apache.jmeter.visualizers.ResultRenderer": [
+  "org.apache.jmeter.extractor.json.render.RenderAsJmesPathRenderer",
+  "org.apache.jmeter.extractor.json.render.RenderAsJsonRenderer",
+  "org.apache.jmeter.visualizers.RenderAsBoundaryExtractor",
+  "org.apache.jmeter.visualizers.RenderAsCssJQuery",
+  "org.apache.jmeter.visualizers.RenderAsDocument",
+  "org.apache.jmeter.visualizers.RenderAsHTML",
+  "org.apache.jmeter.visualizers.RenderAsHTMLFormatted",
+  "org.apache.jmeter.visualizers.RenderAsHTMLWithEmbedded",
+  "org.apache.jmeter.visualizers.RenderAsJSON",
+  "org.apache.jmeter.visualizers.RenderAsRegexp",
+  "org.apache.jmeter.visualizers.RenderAsText",
+  "org.apache.jmeter.visualizers.RenderAsXML",
+  "org.apache.jmeter.visualizers.RenderAsXPath",
+  "org.apache.jmeter.visualizers.RenderAsXPath2"
+ ],
+ "src/components main services/org.apache.jmeter.visualizers.backend.BackendListenerClient": [
+  "org.apache.jmeter.visualizers.backend.graphite.GraphiteBackendListenerClient",
+  "org.apache.jmeter.visualizers.backend.influxdb.InfluxDBRawBackendListenerClient",
+  "org.apache.jmeter.visualizers.backend.influxdb.InfluxdbBackendListenerClient"
+ ],
+ "src/core main org/apache/logging/log4j/core/config/plugins/Log4j2Plugins.dat": [
+  "cf3da3bf82ce10315e5265669dd329341d188685520ace52fb5d2760b1c7993b"
+ ],
+ "src/core main services/org.apache.jmeter.gui.action.Command": [
+  "org.apache.jmeter.gui.HtmlReportAction",
+  "org.apache.jmeter.gui.action.AboutCommand",
+  "org.apache.jmeter.gui.action.AddParent",
+  "org.apache.jmeter.gui.action.AddThinkTimeBetweenEachStep",
+  "org.apache.jmeter.gui.action.AddToTree",
+  "org.apache.jmeter.gui.action.ApplyNamingConvention",
+  "org.apache.jmeter.gui.action.ChangeLanguage",
+  "org.apache.jmeter.gui.action.ChangeParent",
+  "org.apache.jmeter.gui.action.CheckDirty",
+  "org.apache.jmeter.gui.action.Clear",
+  "org.apache.jmeter.gui.action.Close",
+  "org.apache.jmeter.gui.action.CollapseExpand",
+  "org.apache.jmeter.gui.action.CollapseExpandTreeBranch",
+  "org.apache.jmeter.gui.action.CompileJSR223TestElements",
+  "org.apache.jmeter.gui.action.Copy",
+  "org.apache.jmeter.gui.action.CopyCodeAction",
+  "org.apache.jmeter.gui.action.CreateFunctionDialog",
+  "org.apache.jmeter.gui.action.Cut",
+  "org.apache.jmeter.gui.action.Duplicate",
+  "org.apache.jmeter.gui.action.EditCommand",
+  "org.apache.jmeter.gui.action.EnableComponent",
+  "org.apache.jmeter.gui.action.ExitCommand",
+  "org.apache.jmeter.gui.action.Help",
+  "org.apache.jmeter.gui.action.Load",
+  "org.apache.jmeter.gui.action.LoadRecentProject",
+  "org.apache.jmeter.gui.action.LogLevelCommand",
+  "org.apache.jmeter.gui.action.LoggerPanelEnableDisable",
+  "org.apache.jmeter.gui.action.LookAndFeelCommand",
+  "org.apache.jmeter.gui.action.Move",
+  "org.apache.jmeter.gui.action.OpenLinkAction",
+  "org.apache.jmeter.gui.action.Paste",
+  "org.apache.jmeter.gui.action.RemoteStart",
+  "org.apache.jmeter.gui.action.Remove",
+  "org.apache.jmeter.gui.action.ResetSearchCommand",
+  "org.apache.jmeter.gui.action.Restart",
+  "org.apache.jmeter.gui.action.RevertProject",
+  "org.apache.jmeter.gui.action.SSLManagerCommand",
+  "org.apache.jmeter.gui.action.Save",
+  "org.apache.jmeter.gui.action.SaveBeforeRun",
+  "org.apache.jmeter.gui.action.SaveGraphics",
+  "org.apache.jmeter.gui.action.SchematicView",
+  "org.apache.jmeter.gui.action.SearchTreeCommand",
+  "org.apache.jmeter.gui.action.Start",
+  "org.apache.jmeter.gui.action.StopStoppables",
+  "org.apache.jmeter.gui.action.TemplatesCommand",
+  "org.apache.jmeter.gui.action.UndoCommand",
+  "org.apache.jmeter.gui.action.What",
+  "org.apache.jmeter.gui.action.ZoomInOut"
+ ],
+ "src/core main services/org.apache.jmeter.gui.plugin.MenuCreator": [
+  "org.apache.jmeter.gui.HtmlReportAction",
+  "org.apache.jmeter.gui.action.CompileJSR223TestElements",
+  "org.apache.jmeter.gui.action.Restart",
+  "org.apache.jmeter.gui.action.SchematicView"
+ ],
+ "src/core test services/org.apache.jmeter.functions.Function": [
+  "org.apache.jmeter.engine.util.FunctionParserTest$Func"
+ ],
+ "src/functions main services/org.apache.jmeter.functions.Function": [
+  "org.apache.jmeter.functions.BeanShell",
+  "org.apache.jmeter.functions.CSVRead",
+  "org.apache.jmeter.functions.ChangeCase",
+  "org.apache.jmeter.functions.CharFunction",
+  "org.apache.jmeter.functions.DateTimeConvertFunction",
+  "org.apache.jmeter.functions.DigestEncodeFunction",
+  "org.apache.jmeter.functions.EscapeHtml",
+  "org.apache.jmeter.functions.EscapeOroRegexpChars",
+  "org.apache.jmeter.functions.EscapeXml",
+  "org.apache.jmeter.functions.EvalFunction",
+  "org.apache.jmeter.functions.EvalVarFunction",
+  "org.apache.jmeter.functions.FileToString",
+  "org.apache.jmeter.functions.Groovy",
+  "org.apache.jmeter.functions.IntSum",
+  "org.apache.jmeter.functions.IsPropDefined",
+  "org.apache.jmeter.functions.IsVarDefined",
+  "org.apache.jmeter.functions.IterationCounter",
+  "org.apache.jmeter.functions.JavaScript",
+  "org.apache.jmeter.functions.Jexl2Function",
+  "org.apache.jmeter.functions.Jexl3Function",
+  "org.apache.jmeter.functions.LogFunction",
+  "org.apache.jmeter.functions.LogFunction2",
+  "org.apache.jmeter.functions.LongSum",
+  "org.apache.jmeter.functions.MachineIP",
+  "org.apache.jmeter.functions.MachineName",
+  "org.apache.jmeter.functions.Property",
+  "org.apache.jmeter.functions.Property2",
+  "org.apache.jmeter.functions.Random",
+  "org.apache.jmeter.functions.RandomDate",
+  "org.apache.jmeter.functions.RandomFromMultipleVars",
+  "org.apache.jmeter.functions.RandomString",
+  "org.apache.jmeter.functions.RegexFunction",
+  "org.apache.jmeter.functions.SamplerName",
+  "org.apache.jmeter.functions.SetProperty",
+  "org.apache.jmeter.functions.SplitFunction",
+  "org.apache.jmeter.functions.StringFromFile",
+  "org.apache.jmeter.functions.StringToFile",
+  "org.apache.jmeter.functions.TestPlanName",
+  "org.apache.jmeter.functions.ThreadGroupName",
+  "org.apache.jmeter.functions.ThreadNumber",
+  "org.apache.jmeter.functions.TimeFunction",
+  "org.apache.jmeter.functions.TimeShift",
+  "org.apache.jmeter.functions.UnEscape",
+  "org.apache.jmeter.functions.UnEscapeHtml",
+  "org.apache.jmeter.functions.UrlDecode",
+  "org.apache.jmeter.functions.UrlEncode",
+  "org.apache.jmeter.functions.Uuid",
+  "org.apache.jmeter.functions.Variable",
+  "org.apache.jmeter.functions.XPath"
+ ],
+ "src/protocol/http main services/org.apache.jmeter.gui.action.Command": [
+  "org.apache.jmeter.protocol.http.gui.action.ParseCurlCommandAction"
+ ],
+ "src/protocol/http main services/org.apache.jmeter.gui.plugin.MenuCreator": [
+  "org.apache.jmeter.protocol.http.gui.action.ParseCurlCommandAction"
+ ],
+ "src/protocol/http main services/org.apache.jmeter.protocol.http.proxy.SamplerCreator": [
+  "org.apache.jmeter.protocol.http.proxy.DefaultSamplerCreator"
+ ],
+ "src/protocol/http main services/org.apache.jmeter.protocol.http.util.accesslog.Filter": [
+  "org.apache.jmeter.protocol.http.util.accesslog.LogFilter",
+  "org.apache.jmeter.protocol.http.util.accesslog.SessionFilter"
+ ],
+ "src/protocol/http main services/org.apache.jmeter.protocol.http.util.accesslog.LogParser": [
+  "org.apache.jmeter.protocol.http.util.accesslog.OrderPreservingLogParser",
+  "org.apache.jmeter.protocol.http.util.accesslog.SharedTCLogParser",
+  "org.apache.jmeter.protocol.http.util.accesslog.TCLogParser"
+ ],
+ "src/protocol/http main services/org.apache.jmeter.visualizers.RequestView": [
+  "org.apache.jmeter.protocol.http.visualizers.RequestViewHTTP"
+ ],
+ "src/protocol/java main services/org.apache.jmeter.protocol.java.sampler.JavaSamplerClient": [
+  "org.apache.jmeter.protocol.java.test.JavaTest",
+  "org.apache.jmeter.protocol.java.test.SleepTest"
+ ],
+ "src/test-services main services/org.apache.jmeter.util.services.AbstractServiceInterface": [
+  "org.apache.jmeter.util.services.AbstractService"
+ ],
+ "src/test-services main services/org.apache.jmeter.util.services.NotImplementedInterface": [
+  "org.apache.jmeter.util.services.ServiceNotImplementingInterface"
+ ],
+ "src/test-services main services/org.apache.jmeter.util.services.ServiceThrowingExceptionInterface": [
+  "org.apache.jmeter.util.services.ServiceThrowingException"
+ ],
+ "src/test-services main services/org.apache.jmeter.util.services.ServiceWithPrivateConstructorInterface": [
+  "org.apache.jmeter.util.services.ServiceWithPrivateConstructor"
+ ],
+ "src/test-services main services/org.apache.jmeter.util.services.WorkableServiceInterface": [
+  "org.apache.jmeter.util.services.WorkableService"
+ ]
+}

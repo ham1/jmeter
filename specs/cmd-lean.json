@@ -1,0 +1,27 @@
+{
+ "label": "cmd-lean",
+ "phases": [
+  {
+   "name": "clean",
+   "args": [
+    "clean",
+    "--max-workers=2",
+    "-PenableErrorprone=false",
+    "--no-configuration-cache",
+    "--no-build-cache"
+   ]
+  },
+  {
+   "name": "check",
+   "args": [
+    "check",
+    "--continue",
+    "--max-workers=2",
+    "-PenableErrorprone=false",
+    "--no-configuration-cache",
+    "--no-build-cache"
+   ]
+  }
+ ],
+ "timeout_s": 2400
+}

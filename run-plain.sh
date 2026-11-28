@@ -1,0 +1,9 @@
+#!/bin/bash
+# `./gradlew` with no options (JAVA_HOME aside), starting from an empty local build cache.
+cd "$(dirname "$0")" || exit 1
+W=$HOME/dev/jmeter-wt/build-perf
+git -C "$W" checkout -q -- .
+rm -rf "$HOME/dev/jmeter-wt/build-perf-home/caches/build-cache-1"
+python3 -I bench.py specs/plain.json
+git -C "$W" checkout -q -- .
+git -C "$W" status --short

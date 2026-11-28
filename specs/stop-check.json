@@ -1,0 +1,21 @@
+{
+ "label": "stop-check",
+ "timeout_s": 600,
+ "phases": [
+  {
+   "name": "compile",
+   "args": [
+    ":src:jorphan:compileKotlin",
+    "--rerun",
+    "--max-workers=2",
+    "-PenableErrorprone=false",
+    "-Dorg.gradle.jvmargs=-Xms256m -Xmx1536m -XX:MaxMetaspaceSize=768m",
+    "--no-configuration-cache",
+    "--no-build-cache"
+   ]
+  },
+  {
+   "shell": "{ echo 'before stop, RSS kB:'; ps -eo rss,args | awk '$2 ~ /java$/ && /KotlinCompileDaemon/ && /build-perf-home/ {print $1}'; JAVA_HOME=$HOME/.gradle/jdks/eclipse_adoptium-21-amd64-linux.2 GRADLE_USER_HOME=$HOME/dev/jmeter-wt/build-perf-home ./gradlew --stop >/dev/null; sleep 20; echo 'after stop, RSS kB:'; ps -eo rss,args | awk '$2 ~ /java$/ && /KotlinCompileDaemon/ && /build-perf-home/ {print $1}'; echo end; } > $HOME/dev/jmeter-wt/build-perf-results/kotlin-daemon-stop.txt"
+  }
+ ]
+}

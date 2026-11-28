@@ -1,0 +1,189 @@
+{
+ "label": "plain-edits",
+ "phases": [
+  {
+   "shell": "rm -rf build/reports/kotlin-build"
+  },
+  {
+   "name": "clean",
+   "args": [
+    "clean"
+   ]
+  },
+  {
+   "name": "compile",
+   "args": [
+    "classes",
+    "testClasses"
+   ]
+  },
+  {
+   "shell": "python3 -I $HOME/dev/jmeter-wt/build-perf-results/edit.py add src/core/src/main/java/org/apache/jmeter/samplers/SampleResult.java zzProbe"
+  },
+  {
+   "shell": "python3 -I $HOME/dev/jmeter-wt/build-perf-results/edit.py add src/protocol/http/src/main/java/org/apache/jmeter/protocol/http/sampler/HTTPSamplerBase.java zzProbe"
+  },
+  {
+   "shell": "python3 -I $HOME/dev/jmeter-wt/build-perf-results/edit.py add src/core/src/main/kotlin/org/apache/jmeter/testelement/removeOrSet.kt zzProbe"
+  },
+  {
+   "name": "absorb",
+   "args": [
+    "classes",
+    "testClasses"
+   ]
+  },
+  {
+   "name": "noop",
+   "args": [
+    "classes",
+    "testClasses"
+   ]
+  },
+  {
+   "shell": "python3 -I $HOME/dev/jmeter-wt/build-perf-results/edit.py body src/core/src/main/java/org/apache/jmeter/samplers/SampleResult.java zzProbe 1"
+  },
+  {
+   "name": "core-body-1",
+   "args": [
+    "classes",
+    "testClasses"
+   ]
+  },
+  {
+   "shell": "python3 -I $HOME/dev/jmeter-wt/build-perf-results/edit.py add src/core/src/main/java/org/apache/jmeter/samplers/SampleResult.java zzAbi1"
+  },
+  {
+   "name": "core-abi-1",
+   "args": [
+    "classes",
+    "testClasses"
+   ]
+  },
+  {
+   "shell": "python3 -I $HOME/dev/jmeter-wt/build-perf-results/edit.py body src/protocol/http/src/main/java/org/apache/jmeter/protocol/http/sampler/HTTPSamplerBase.java zzProbe 1"
+  },
+  {
+   "name": "http-body-1",
+   "args": [
+    "classes",
+    "testClasses"
+   ]
+  },
+  {
+   "shell": "python3 -I $HOME/dev/jmeter-wt/build-perf-results/edit.py add src/protocol/http/src/main/java/org/apache/jmeter/protocol/http/sampler/HTTPSamplerBase.java zzAbi1"
+  },
+  {
+   "name": "http-abi-1",
+   "args": [
+    "classes",
+    "testClasses"
+   ]
+  },
+  {
+   "shell": "python3 -I $HOME/dev/jmeter-wt/build-perf-results/edit.py body src/core/src/main/kotlin/org/apache/jmeter/testelement/removeOrSet.kt zzProbe 1"
+  },
+  {
+   "name": "kt-body-1",
+   "args": [
+    "classes",
+    "testClasses"
+   ]
+  },
+  {
+   "shell": "python3 -I $HOME/dev/jmeter-wt/build-perf-results/edit.py body src/core/src/main/java/org/apache/jmeter/samplers/SampleResult.java zzProbe 2"
+  },
+  {
+   "name": "core-body-2",
+   "args": [
+    "classes",
+    "testClasses"
+   ]
+  },
+  {
+   "shell": "python3 -I $HOME/dev/jmeter-wt/build-perf-results/edit.py add src/core/src/main/java/org/apache/jmeter/samplers/SampleResult.java zzAbi2"
+  },
+  {
+   "name": "core-abi-2",
+   "args": [
+    "classes",
+    "testClasses"
+   ]
+  },
+  {
+   "shell": "python3 -I $HOME/dev/jmeter-wt/build-perf-results/edit.py body src/protocol/http/src/main/java/org/apache/jmeter/protocol/http/sampler/HTTPSamplerBase.java zzProbe 2"
+  },
+  {
+   "name": "http-body-2",
+   "args": [
+    "classes",
+    "testClasses"
+   ]
+  },
+  {
+   "shell": "python3 -I $HOME/dev/jmeter-wt/build-perf-results/edit.py add src/protocol/http/src/main/java/org/apache/jmeter/protocol/http/sampler/HTTPSamplerBase.java zzAbi2"
+  },
+  {
+   "name": "http-abi-2",
+   "args": [
+    "classes",
+    "testClasses"
+   ]
+  },
+  {
+   "shell": "python3 -I $HOME/dev/jmeter-wt/build-perf-results/edit.py body src/core/src/main/kotlin/org/apache/jmeter/testelement/removeOrSet.kt zzProbe 2"
+  },
+  {
+   "name": "kt-body-2",
+   "args": [
+    "classes",
+    "testClasses"
+   ]
+  },
+  {
+   "shell": "python3 -I $HOME/dev/jmeter-wt/build-perf-results/edit.py body src/core/src/main/java/org/apache/jmeter/samplers/SampleResult.java zzProbe 11"
+  },
+  {
+   "name": "loop-core-1",
+   "args": [
+    ":src:core:test",
+    "--tests",
+    "org.apache.jmeter.samplers.TestSampleResult"
+   ]
+  },
+  {
+   "shell": "python3 -I $HOME/dev/jmeter-wt/build-perf-results/edit.py body src/protocol/http/src/main/java/org/apache/jmeter/protocol/http/sampler/HTTPSamplerBase.java zzProbe 11"
+  },
+  {
+   "name": "loop-http-1",
+   "args": [
+    ":src:protocol:http:test",
+    "--tests",
+    "org.apache.jmeter.protocol.http.sampler.TestRedirects"
+   ]
+  },
+  {
+   "shell": "python3 -I $HOME/dev/jmeter-wt/build-perf-results/edit.py body src/core/src/main/java/org/apache/jmeter/samplers/SampleResult.java zzProbe 12"
+  },
+  {
+   "name": "loop-core-2",
+   "args": [
+    ":src:core:test",
+    "--tests",
+    "org.apache.jmeter.samplers.TestSampleResult"
+   ]
+  },
+  {
+   "shell": "python3 -I $HOME/dev/jmeter-wt/build-perf-results/edit.py body src/protocol/http/src/main/java/org/apache/jmeter/protocol/http/sampler/HTTPSamplerBase.java zzProbe 12"
+  },
+  {
+   "name": "loop-http-2",
+   "args": [
+    ":src:protocol:http:test",
+    "--tests",
+    "org.apache.jmeter.protocol.http.sampler.TestRedirects"
+   ]
+  }
+ ],
+ "timeout_s": 3600
+}
