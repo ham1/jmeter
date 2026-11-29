@@ -168,7 +168,7 @@ tests use fixed ports.
 - Limiting kapt to two modules. It saved about 70 s of clean compile with in-process Kotlin, but it is
   probably to be dropped because it does not speed up CI. With the daemon, stub generation is far smaller (about 50 s of task
   time against 200 s), so the saving is probably much less; not measured. The branch
-  `kapt-only-where-needed` is on this fork.
+  `kapt-only-where-needed` (commit 4a1553566) was deleted on 2026-11-29.
 
 ## The laptop
 

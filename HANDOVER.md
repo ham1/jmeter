@@ -22,7 +22,7 @@ laptop (4 cores / 8 threads, 7.5 GB RAM, 2 GB swap, Gradle 9.2.1, JDK 21).
 |---|---|
 | `fix-6625-empty-transaction-sample` | Separate bug fix |
 | `fix-flaky-timing-tests` | Fixes flaky timing tests, including `TestSampleResult` and `HttpRequestInterruptTest`. Made outside this task; not measured here |
-| `kapt-only-where-needed` | Commit 4a1553566, no PR. Probably to be abandoned (below) |
+| `kapt-only-where-needed` | Deleted 2026-11-29 (was commit 4a1553566, no PR); abandoned, see below |
 
 ## Possible PRs
 
@@ -33,7 +33,7 @@ laptop (4 cores / 8 threads, 7.5 GB RAM, 2 GB swap, Gradle 9.2.1, JDK 21).
    declared.
 4. Test forks: 12 to 14% saving, within noise. Measure more first.
 
-## kapt change: probably abandon
+## kapt change: abandoned
 
 It does not speed up CI, so no PR is planned.
 It saved about 70 s of clean compile with in-process Kotlin; the saving with the daemon is unmeasured.
