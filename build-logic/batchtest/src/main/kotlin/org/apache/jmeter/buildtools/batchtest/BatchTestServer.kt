@@ -27,10 +27,12 @@ import org.gradle.kotlin.dsl.findByType
 import org.gradle.kotlin.dsl.property
 import org.gradle.process.ExecOperations
 import org.gradle.testing.jacoco.plugins.JacocoTaskExtension
+import java.io.ByteArrayOutputStream
 import java.net.ConnectException
 import java.net.Socket
 import java.time.Duration
 import java.util.concurrent.Executors
+import java.util.concurrent.Future
 import java.util.concurrent.TimeUnit
 import java.util.concurrent.TimeoutException
 import javax.inject.Inject
@@ -50,6 +52,11 @@ abstract class BatchTestServer @Inject constructor(objects: ObjectFactory) : Bat
     @Input
     val startupTimeout = objects.property<Duration>()
         .convention(Duration.ofSeconds(15))
+
+    private val serverOutput = ByteArrayOutputStream()
+    private lateinit var server: Future<*>
+    private lateinit var serverHost: String
+    private var serverPort = 0
 
     @get:Inject
     abstract val execOperations: ExecOperations
@@ -77,12 +84,35 @@ abstract class BatchTestServer @Inject constructor(objects: ObjectFactory) : Bat
         catLogFile(serverLogFile.get().asFile, summary)
     }
 
+    override fun beforeRun() {
+        waitForPort(serverHost, serverPort, startupTimeout.get())
+    }
+
+    override fun afterRun() {
+        try {
+            server.get(1, TimeUnit.SECONDS)
+        } catch (e: TimeoutException) {
+            server.cancel(true)
+        }
+    }
+
+    override fun appendFailureDetails() {
+        // Let the server finish writing before its output is copied
+        try {
+            afterRun()
+        } catch (e: Exception) {
+            output.write("Server failed: ${e.cause ?: e}\n".toByteArray())
+        }
+        output.write(serverOutput.toByteArray())
+    }
+
     override fun exec() {
         deleteWorkfiles()
+        serverOutput.reset()
 
         val client = this
-        val serverPort = getFreePort()
-        val serverHost = getServerHost()
+        serverPort = getFreePort()
+        serverHost = getServerHost()
         args("-R$serverHost:$serverPort")
         val jacoco = extensions.findByType<JacocoTaskExtension>()
         // The extension might not exist, so don't fail if so
@@ -101,12 +131,12 @@ abstract class BatchTestServer @Inject constructor(objects: ObjectFactory) : Bat
             it.setDestinationFile(dst)
             jvmarg
         }
-        val server = executor.submit {
+        server = executor.submit {
             execOperations.javaexec {
                 workingDir = serverWorkingDir.get().asFile
                 mainClass.set("org.apache.jmeter.NewDriver")
                 classpath(client.classpath)
-                standardOutput = System.out.writer().withPrefix("[server] ")
+                standardOutput = serverOutput.writer().withPrefix("[server] ")
                 errorOutput = System.err.writer().withPrefix("[server] ")
                 maxHeapSize = client.maxHeapSize
                 jvmArgs("-Xss256k", "-XX:MaxMetaspaceSize=128m")
@@ -130,14 +160,7 @@ abstract class BatchTestServer @Inject constructor(objects: ObjectFactory) : Bat
                 .assertNormalExitValue()
         }
 
-        waitForPort(serverHost, serverPort, startupTimeout.get())
         super.exec()
-
-        try {
-            server.get(1, TimeUnit.SECONDS)
-        } catch (e: TimeoutException) {
-            server.cancel(true)
-        }
 
         deleteWorkfiles()
     }

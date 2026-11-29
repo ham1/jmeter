@@ -35,7 +35,9 @@ import org.gradle.api.tasks.JavaExec
 import org.gradle.api.tasks.PathSensitive
 import org.gradle.api.tasks.PathSensitivity
 import org.gradle.kotlin.dsl.property
+import java.io.ByteArrayOutputStream
 import java.io.File
+import java.io.PrintStream
 import java.net.InetAddress
 import java.net.ServerSocket
 import javax.inject.Inject
@@ -165,6 +167,13 @@ abstract class BatchTest @Inject constructor(objects: ObjectFactory) : JavaExec(
         }
     }
 
+    /** Collects the stdout and log files of a run, which are shown only when the run fails. */
+    @get:Internal
+    protected val output = ByteArrayOutputStream()
+
+    @get:Internal
+    protected val log get() = PrintStream(output, true)
+
     fun jmeterArgument(name: String, value: String) {
         args("-J$name=$value")
     }
@@ -186,15 +195,15 @@ abstract class BatchTest @Inject constructor(objects: ObjectFactory) : JavaExec(
         }
 
         summary.add("unexpected output $fileName")
-        println("ERROR: unexpected output for $fileName:")
-        println("  - expected ${expectedFile.length()} bytes, $expectedFile")
-        println("  + actual ${actualFile.length()} bytes, $actualFile")
+        log.println("ERROR: unexpected output for $fileName:")
+        log.println("  - expected ${expectedFile.length()} bytes, $expectedFile")
+        log.println("  + actual ${actualFile.length()} bytes, $actualFile")
 
         val e = RawText(expected)
         val a = RawText(actual)
         val diffAlgorithm = DiffAlgorithm.getAlgorithm(DiffAlgorithm.SupportedAlgorithm.HISTOGRAM)
         val edits = diffAlgorithm.diff(RawTextComparator.DEFAULT, e, a)
-        DiffFormatter(System.out).format(edits, e, a)
+        DiffFormatter(output).format(edits, e, a)
         return false
     }
 
@@ -217,39 +226,63 @@ abstract class BatchTest @Inject constructor(objects: ObjectFactory) : JavaExec(
 
         deleteWorkfiles()
 
-        super.exec()
+        output.reset()
+        standardOutput = output
 
-        val summary = mutableListOf<String>()
-        checkErrors(summary)
+        var passed = false
+        try {
+            beforeRun()
+            super.exec()
 
-        if (summary.isNotEmpty()) {
-            throw GradleException("Failures detected while testing ${jmx.get()}: $summary")
+            val summary = mutableListOf<String>()
+            checkErrors(summary)
+
+            if (summary.isNotEmpty()) {
+                throw GradleException("Failures detected while testing ${jmx.get()}: $summary")
+            }
+            afterRun()
+            passed = true
+        } finally {
+            if (!passed) {
+                appendFailureDetails()
+                System.out.write(output.toByteArray())
+                System.out.flush()
+            }
+            logger.quiet("${if (passed) "PASS" else "FAIL"} $path")
         }
         deleteWorkfiles()
     }
 
+    /** Waits for whatever the run depends on. */
+    protected open fun beforeRun() {}
+
+    /** Verifies whatever else must succeed for the run to pass. */
+    protected open fun afterRun() {}
+
+    /** Adds to the output of a failed run. It must not throw, as that would hide the original failure. */
+    protected open fun appendFailureDetails() {}
+
     protected open fun checkErrors(summary: MutableList<String>) {
         compareFiles(summary, csvFile.get().asFile)
         compareFiles(summary, xmlFile.get().asFile)
-        val log = logFile.get().asFile
-        catLogFile(log, summary, ignoreErrorLogs.get())
+        catLogFile(logFile.get().asFile, summary, ignoreErrorLogs.get())
     }
 
     protected fun catLogFile(
-        log: File,
+        file: File,
         summary: MutableList<String>,
         ignoreErrors: Boolean = false
     ) {
-        if (log.length() == 0L) {
-            println("No errors present in the logfile $log (the file is empty)")
+        if (file.length() == 0L) {
+            log.println("No errors present in the logfile $file (the file is empty)")
             return
         }
         if (ignoreErrors) {
-            println("WARNING: the task was configured to ignore errors in the output log")
+            log.println("WARNING: the task was configured to ignore errors in the output log")
         } else {
-            summary.add("errors in ${log.name}")
+            summary.add("errors in ${file.name}")
         }
-        println("Logfile contents (errors during the test, see $log):")
-        log.inputStream().use { it.copyTo(System.out) }
+        log.println("Logfile contents (errors during the test, see $file):")
+        file.inputStream().use { it.copyTo(output) }
     }
 }
