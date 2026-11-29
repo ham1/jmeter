@@ -80,7 +80,7 @@ val displayVersion by extra {
         }
 }
 
-println("Building JMeter $version")
+logger.info("Building JMeter {}", version)
 
 fun reportsForHumans() = !(System.getenv()["CI"]?.toBoolean() ?: boolProp("CI") ?: false)
 
