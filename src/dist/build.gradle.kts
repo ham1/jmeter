@@ -407,7 +407,7 @@ tasks.nodeSetup {
 val npmCi by tasks.registering(NpmTask::class) {
     // Renovate watches these font packages, so the build needs no audit or funding report
     args = listOf("ci", "--no-fund", "--no-audit")
-    workingDir = xdocs
+    workingDir = xdocs.asFile
     // The install summary is routine, and npm reports problems on stderr
     logging.captureStandardOutput(LogLevel.INFO)
     mustRunAfter(":rat")
