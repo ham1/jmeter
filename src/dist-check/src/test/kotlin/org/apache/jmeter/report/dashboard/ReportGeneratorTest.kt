@@ -70,7 +70,7 @@ class ReportGeneratorTest : JMeterTestCase() {
 
         val mapper = ObjectMapper()
         val expected = ReportGenerator::class.java.getResource("/org/apache/jmeter/gui/report/HTMLReportExpect.json")
-        val expectedRoot = mapper.readTree(expected)
+        val expectedRoot = expected.openStream().use { mapper.readTree(it) }
 
         JMeterUtils.setProperty("jmeter.reportgenerator.outputdir", testDirectory.absolutePath)
         val reportGenerator = ReportGenerator(
@@ -87,7 +87,7 @@ class ReportGeneratorTest : JMeterTestCase() {
     fun `check that report generation succeeds and statistics json are generated`() {
         val mapper = ObjectMapper()
         val expected = ReportGenerator::class.java.getResource("/org/apache/jmeter/gui/report/HTMLReportExpect.json")
-        val expectedRoot = mapper.readTree(expected)
+        val expectedRoot = expected.openStream().use { mapper.readTree(it) }
 
         JMeterUtils.setProperty("jmeter.reportgenerator.outputdir", testDirectory.absolutePath)
         val reportGenerator = ReportGenerator(
