@@ -163,6 +163,13 @@ plugins.withId("org.jetbrains.kotlin.jvm") {
     }
 }
 plugins.withId("org.jetbrains.kotlin.kapt") {
+    configure<org.jetbrains.kotlin.gradle.plugin.KaptExtension> {
+        arguments {
+            // Recommended by GraalVmProcessor, which warns without them
+            arg("log4j.graalvm.groupId", "org.apache.jmeter")
+            arg("log4j.graalvm.artifactId", "ApacheJMeter_core")
+        }
+    }
     // kapt adds kaptGenerateStubsKotlin in afterEvaluate, so we can't use just tasks.named here
     // This workaround is needed for Kotlin Gradle Plugin 1.9
     afterEvaluate {
