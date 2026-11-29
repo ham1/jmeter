@@ -186,8 +186,9 @@ if (process.argv.includes('--coverage')) {
   const coverage = matrix.pairCoverageReport();
   console.log(`Pair coverage: ${coverage.covered}/${coverage.total} (${coverage.percentage}%), weight coverage ${coverage.weightPercentage}%`);
 } else {
-  console.log(include);
   let filePath = process.env['GITHUB_OUTPUT'] || '';
+  // Each job prints its own settings, so CI needs only the names here
+  console.log(filePath ? include.map(job => job.name).join(EOL) : include);
   if (filePath) {
     appendFileSync(filePath, `matrix<<MATRIX_BODY${EOL}${JSON.stringify({include})}${EOL}MATRIX_BODY${EOL}`, {
       encoding: 'utf8'
