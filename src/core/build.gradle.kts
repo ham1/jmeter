@@ -163,6 +163,17 @@ plugins.withId("org.jetbrains.kotlin.jvm") {
     }
 }
 plugins.withId("org.jetbrains.kotlin.kapt") {
+    // Recommended by GraalVmProcessor, which only runs for the main sources
+    tasks.withType<org.jetbrains.kotlin.gradle.tasks.Kapt>().matching { it.name == "kaptKotlin" }.configureEach {
+        annotationProcessorOptionsProviders.add(
+            CommandLineArgumentProvider {
+                listOf(
+                    "-Alog4j.graalvm.groupId=org.apache.jmeter",
+                    "-Alog4j.graalvm.artifactId=ApacheJMeter_core"
+                )
+            }
+        )
+    }
     // kapt adds kaptGenerateStubsKotlin in afterEvaluate, so we can't use just tasks.named here
     // This workaround is needed for Kotlin Gradle Plugin 1.9
     afterEvaluate {
