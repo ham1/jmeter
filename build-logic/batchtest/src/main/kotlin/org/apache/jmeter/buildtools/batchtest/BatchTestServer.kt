@@ -55,7 +55,9 @@ abstract class BatchTestServer @Inject constructor(objects: ObjectFactory) : Bat
     abstract val execOperations: ExecOperations
 
     private fun deleteWorkfiles() {
-        project.delete(serverLogFile)
+        fileSystemOperations.delete {
+            delete(serverLogFile)
+        }
     }
 
     private fun waitForPort(host: String, port: Int, timeout: Duration): Boolean {

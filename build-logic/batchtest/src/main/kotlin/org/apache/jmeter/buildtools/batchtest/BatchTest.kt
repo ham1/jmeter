@@ -24,6 +24,7 @@ import org.eclipse.jgit.diff.RawText
 import org.eclipse.jgit.diff.RawTextComparator
 import org.eclipse.jgit.util.io.AutoCRLFInputStream
 import org.gradle.api.GradleException
+import org.gradle.api.file.FileSystemOperations
 import org.gradle.api.model.ObjectFactory
 import org.gradle.api.tasks.IgnoreEmptyDirectories
 import org.gradle.api.tasks.Input
@@ -104,15 +105,18 @@ abstract class BatchTest @Inject constructor(objects: ObjectFactory) : JavaExec(
     val errFile = objects.fileProperty()
         .convention(outputDirectory.file(testName.map { "$it.err" }))
 
+    private val rootDirectory = project.rootProject.layout.projectDirectory
+
     // Re-run the task when jar contents is changed
     @get:InputFiles
-    val jars
-        get() = project.rootProject.layout.projectDirectory.dir("lib").asFileTree
+    val jars = rootDirectory.dir("lib").asFileTree
 
     @get:InputFile
     @get:PathSensitive(PathSensitivity.NONE)
-    val jmeterJar
-        get() = project.rootProject.layout.projectDirectory.dir("bin").file("ApacheJMeter.jar")
+    val jmeterJar = rootDirectory.dir("bin").file("ApacheJMeter.jar")
+
+    @get:Inject
+    abstract val fileSystemOperations: FileSystemOperations
 
     @Internal
     val serverWorkingDir = objects.directoryProperty()
@@ -170,7 +174,9 @@ abstract class BatchTest @Inject constructor(objects: ObjectFactory) : JavaExec(
     }
 
     private fun deleteWorkfiles() {
-        project.delete(csvFile, xmlFile, logFile, jtlFile, errFile)
+        fileSystemOperations.delete {
+            delete(csvFile, xmlFile, logFile, jtlFile, errFile)
+        }
     }
 
     private fun File.readAsCrLf() =
