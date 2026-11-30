@@ -157,7 +157,9 @@ class SMIMEAssertion {
             if (signerIt.hasNext()) {
 
                 SignerInformation signer = (SignerInformation) signerIt.next();
-                Iterator<?> certIt = certs.getMatches(signer.getSID()).iterator();
+                Iterator<?> certIt = certs.getMatches(null).stream()
+                        .filter(signer.getSID()::match)
+                        .iterator();
 
                 if (certIt.hasNext()) {
                     // the signer certificate

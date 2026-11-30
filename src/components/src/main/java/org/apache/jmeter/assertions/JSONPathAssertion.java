@@ -224,8 +224,9 @@ public class JSONPathAssertion extends AbstractTestElement implements Serializab
         if (subj == null) {
             str = "null";
         } else if (subj instanceof Map) {
-            //noinspection unchecked
-            str = new JSONObject((Map<String, ?>) subj).toJSONString();
+            JSONObject json = new JSONObject();
+            ((Map<?, ?>) subj).forEach((key, value) -> json.put((String) key, value));
+            str = json.toJSONString();
         } else if (subj instanceof Double || subj instanceof Float) {
             str = decimalFormatter.get().format(subj);
         } else {
