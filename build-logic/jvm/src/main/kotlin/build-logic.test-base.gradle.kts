@@ -61,4 +61,12 @@ tasks.configureEach<Test> {
     passProperty("skip.test_TestDNSCacheManager.testWithCustomResolverAnd1Server")
     // Enable testing ByteBuddy with EA Java versions
     passProperty("net.bytebuddy.experimental", "true")
+    // MockK attaches the Byte Buddy agent at runtime unless the JVM starts with it
+    jvmArgumentProviders.add(
+        CommandLineArgumentProvider {
+            classpath.files
+                .filter { it.name.startsWith("byte-buddy-agent-") }
+                .map { "-javaagent:${it.absolutePath}" }
+        }
+    )
 }
