@@ -22,6 +22,7 @@ import java.awt.Container;
 import java.awt.Window;
 import java.beans.PropertyChangeListener;
 import java.io.Closeable;
+import java.lang.ref.WeakReference;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
@@ -64,15 +65,20 @@ public class DynamicStyle {
         // Explicit component update is required since the component already exists
         // and we can't want to wait for the next LaF change
         onUpdateUi.accept(component);
+        WeakReference<T> reference = new WeakReference<>(component);
+        Consumer<JComponent> action = ignored -> {
+            T target = reference.get();
+            if (target != null) {
+                onUpdateUi.accept(target);
+            }
+        };
         synchronized (listeners) {
             listeners.compute(component, (k, v) -> {
                 if (v == null) {
-                    //noinspection unchecked
-                    return Collections.singletonList((Consumer<JComponent>) onUpdateUi);
+                    return Collections.singletonList(action);
                 }
                 List<Consumer<JComponent>> res = v.size() == 1 ? new ArrayList<>(v) : v;
-                //noinspection unchecked
-                res.add((Consumer<JComponent>) onUpdateUi);
+                res.add(action);
                 return res;
             });
         }
