@@ -18,7 +18,8 @@
 package org.apache.jmeter.extractor.json.render
 
 import org.junit.jupiter.api.Assertions
+import javax.swing.text.JTextComponent
 
-internal fun AbstractRenderAsJsonRenderer.assertJsonDataFieldEquals(expected: String?) {
-    Assertions.assertEquals(expected, jsonDataField.getText(), ".jsonDataField.text")
+internal fun JTextComponent.assertJsonDataFieldEquals(expected: String?) {
+    Assertions.assertEquals(expected, text, ".jsonDataField.text")
 }

@@ -80,7 +80,7 @@ class RenderAsJmesPathRendererTest : JMeterTestCase() {
         sut.init()
         val sampleResult = SampleResult()
         sut.renderImage(sampleResult)
-        sut.assertJsonDataFieldEquals(JMeterUtils.getResString("render_no_text"))
+        sut.jsonDataField.assertJsonDataFieldEquals(JMeterUtils.getResString("render_no_text"))
     }
 
     @Test
@@ -88,7 +88,7 @@ class RenderAsJmesPathRendererTest : JMeterTestCase() {
         sut.init()
         val sampleResult = SampleResult()
         sut.renderResult(sampleResult)
-        sut.assertJsonDataFieldEquals("")
+        sut.jsonDataField.assertJsonDataFieldEquals("")
     }
 
     @DisabledIfHeadless
@@ -100,7 +100,7 @@ class RenderAsJmesPathRendererTest : JMeterTestCase() {
         sampleResult.setResponseData(case.input, StandardCharsets.UTF_8.name())
         sut.renderResult(sampleResult)
 
-        sut.assertJsonDataFieldEquals(case.output)
+        sut.jsonDataField.assertJsonDataFieldEquals(case.output)
     }
 
     @ParameterizedTest
@@ -122,7 +122,7 @@ class RenderAsJmesPathRendererTest : JMeterTestCase() {
         sut.clearData()
 
         assertEquals("", sut.resultField.getText(), ".resultField.text")
-        sut.assertJsonDataFieldEquals("")
+        sut.jsonDataField.assertJsonDataFieldEquals("")
     }
 
     @Test

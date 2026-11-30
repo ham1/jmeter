@@ -84,7 +84,7 @@ class RenderAsJsonRendererTest : JMeterTestCase() {
         sut.init()
         val sampleResult = SampleResult()
         sut.renderImage(sampleResult)
-        sut.assertJsonDataFieldEquals(JMeterUtils.getResString("render_no_text"))
+        sut.jsonDataField.assertJsonDataFieldEquals(JMeterUtils.getResString("render_no_text"))
     }
 
     @Test
@@ -92,7 +92,7 @@ class RenderAsJsonRendererTest : JMeterTestCase() {
         sut.init()
         val sampleResult = SampleResult()
         sut.renderResult(sampleResult)
-        sut.assertJsonDataFieldEquals("")
+        sut.jsonDataField.assertJsonDataFieldEquals("")
     }
 
     @DisabledIfHeadless
@@ -104,7 +104,7 @@ class RenderAsJsonRendererTest : JMeterTestCase() {
         sampleResult.setResponseData(case.input, StandardCharsets.UTF_8.name())
         sut.renderResult(sampleResult)
 
-        sut.assertJsonDataFieldEquals(case.output)
+        sut.jsonDataField.assertJsonDataFieldEquals(case.output)
     }
 
     @ParameterizedTest
@@ -124,7 +124,7 @@ class RenderAsJsonRendererTest : JMeterTestCase() {
         sut.resultField.text = "blabla"
         sut.clearData()
         assertEquals("", sut.resultField.getText(), ".resultField.text")
-        sut.assertJsonDataFieldEquals("")
+        sut.jsonDataField.assertJsonDataFieldEquals("")
     }
 
     @Test
