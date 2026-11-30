@@ -35,6 +35,7 @@ import org.gradle.api.tasks.Internal
 import org.gradle.api.tasks.JavaExec
 import org.gradle.api.tasks.PathSensitive
 import org.gradle.api.tasks.PathSensitivity
+import org.gradle.kotlin.dsl.listProperty
 import org.gradle.kotlin.dsl.property
 import java.io.File
 import java.net.InetAddress
@@ -48,6 +49,10 @@ abstract class BatchTest @Inject constructor(objects: ObjectFactory) : JavaExec(
 
     @Input
     val ignoreErrorLogs = objects.property<Boolean>().convention(false)
+
+    // Log entries whose first line contains one of these are not printed
+    @Input
+    val expectedLogMessages = objects.listProperty<String>()
 
     @Input
     val testName = objects.property<String>()
@@ -255,7 +260,25 @@ abstract class BatchTest @Inject constructor(objects: ObjectFactory) : JavaExec(
         } else {
             summary.add("errors in ${log.name}")
         }
+        val unexpected = unexpectedLogLines(log)
+        if (unexpected.isEmpty()) {
+            println("Only expected errors present in the logfile $log")
+            return
+        }
         println("Logfile contents (errors during the test, see $log):")
-        log.inputStream().use { it.copyTo(System.out) }
+        unexpected.forEach { println(it) }
+    }
+
+    private fun unexpectedLogLines(log: File): List<String> {
+        val entryStart = Regex("^\\d{4}-\\d\\d-\\d\\d ")
+        val expected = expectedLogMessages.get()
+        var skipping = false
+        return log.readLines().filter { line ->
+            // Stack trace lines have no timestamp, so they follow the entry above them
+            if (entryStart.containsMatchIn(line)) {
+                skipping = expected.any { it in line }
+            }
+            !skipping
+        }
     }
 }

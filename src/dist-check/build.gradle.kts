@@ -184,12 +184,24 @@ arrayOf(
 // Certain errors are expected in those tests as they examine failure cases as well
 arrayOf(
     "TCP_TESTS",
-    "FTP_TESTS",
-    "JDBC_TESTS"
+    "FTP_TESTS"
 ).map {
     createBatchTestTask(it) {
         ignoreErrorLogs.set(true)
     }
+}
+
+createBatchTestTask("JDBC_TESTS") {
+    ignoreErrorLogs.set(true)
+    // The test plan makes these pre and post processors fail on purpose
+    expectedLogMessages.set(
+        listOf("PreProcessor", "PostProcessor").flatMap {
+            listOf(
+                "Error while processing sampler: 'JDBC_With_Failing_$it'",
+                "SQL Problem in JDBC $it: java.sql.SQLSyntaxErrorException: unexpected token: USERS"
+            )
+        }
+    )
 }
 
 createBatchTestTask("Bug54685") {
