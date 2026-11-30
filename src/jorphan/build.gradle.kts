@@ -27,4 +27,6 @@ dependencies {
     implementation("org.apache.commons:commons-math3")
 
     testFixturesImplementation("org.junit.jupiter:junit-jupiter")
+
+    testRuntimeOnly("org.apache.logging.log4j:log4j-slf4j-impl")
 }
