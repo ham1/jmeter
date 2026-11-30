@@ -27,7 +27,11 @@ dependencies {
     implementation(projects.src.core)
 }
 
+// Only the main sources run AutoService, so the test tasks would report the option as unrecognised
 tasks.configureEach<Kapt> {
+    if (name != "kaptKotlin") {
+        return@configureEach
+    }
     // ServiceNotImplementingInterface does not implement the service interface for testing purposes,
     // so we disable AutoService verifications
     annotationProcessorOptionsProviders.add(
