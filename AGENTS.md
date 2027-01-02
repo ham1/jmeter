@@ -35,51 +35,27 @@ write the markers.
 
 ## Review expectations
 
-Check a change against these before opening or updating a pull request.
+Check a change against these before handing it back. Tell the user about any you could not meet.
 
-Scope and design:
-
-- Discuss new features and design changes on dev@jmeter.apache.org or in an issue before writing code.
-- Look for an open pull request on the same subject first.
-- Keep one concern per pull request. Move unrelated fixes and workflow edits to their own pull requests.
-
-Compatibility (plugins, scripts and existing test plans depend on JMeter):
-
-- Do not rename saved properties or change defaults or file formats.
-- Do not remove, rename, narrow or change the signature of a `public` or `protected` member. Deprecate it and
-  keep it working, with `@Deprecated`, `@API(status = API.Status.DEPRECATED, since = "...")` and the replacement
-  in `@deprecated`.
-- If a change cannot avoid breaking compatibility, ask on dev@jmeter.apache.org first.
-- Make new members no more visible than needed. Give new public API `@since` and, if it is not meant for
-  plugins, `@API(status = API.Status.INTERNAL, since = "...")`.
-
-Tests:
-
-- Test every behavior change, or explain in the pull request why a test is not possible.
-- A regression test must fail without the fix, for the reason its message states.
-- Assert exact expected values, with assertions that print the actual value.
-- Do not let a test depend on the machine or on other tests (default charset, global properties).
-- Do not change existing tests unless the change requires it.
-
-Code and documentation:
-
+- For a new feature, design change or unavoidable compatibility break, tell the user it needs agreement on
+  dev@jmeter.apache.org or in an issue first. Do not post there yourself.
+- Keep one concern per pull request, and check for an open one on the same subject.
+- Do not rename saved properties, or change defaults or file formats.
+- Do not remove, rename, narrow or change the signature of a `public` or `protected` member. Keep it working and mark
+  it `@Deprecated` and `@API(status = API.Status.DEPRECATED, since = "...")`, with the replacement in `@deprecated`.
+- Make new members no more visible than needed. Give new public API `@since` and `@API`: `EXPERIMENTAL`, or `INTERNAL`
+  if it is not meant for plugins.
+- Test every behavior change. A regression test must fail without the fix, for the reason its message states.
+  Assert exact values, do not depend on the machine or other tests (default charset, global properties), and do not
+  change existing tests unless the change requires it.
 - In comments, Javadoc and test names, state the rule. Do not narrate the code or rely on an issue number.
-- Reuse or extract existing logic instead of copying it.
 - Do not turn a visible error into silently wrong data.
-- `xdocs/changes.xml` entries say what users will notice and carry `<pr>`, `<issue>` where there is one, and the
-  contributor's credit.
-- If users, plugins or scripts can observe different behavior after upgrading, list it under
-  "Incompatible changes" in `xdocs/changes.xml` and say what they need to do.
-- Update `xdocs/usermanual` in the same pull request when a setting, property or behavior changes.
-
-Pull requests:
-
-- Make the title and description match the final diff. Name every behavior change, however small.
-- Claim an issue is fixed only if the reported cause is confirmed.
-- Support a performance claim with a benchmark of the code in the diff; `src/core/src/jmh` has the JMH setup.
-- Before adding a dependency, check its license and those of its transitive dependencies against
-  https://www.apache.org/legal/resolved.html. Regenerate the expected release list with `-PupdateExpectedJars`.
-- GitHub ignores `merge=union` on `xdocs/changes.xml`: a pull request can conflict there although a local merge
-  is clean. Rebase on the current `master`, without merge commits.
-- Review AI-generated code yourself and name the tool in a commit message trailer. Have a native speaker check
-  translations.
+- Add user-visible changes to `xdocs/changes.xml`, saying what users will notice, with `<pr>`, `<issue>` and
+  contributor credit where known. If users must act after upgrading, list it under "Incompatible changes" and say how.
+- Update `xdocs/usermanual` when a setting, property or documented behavior changes.
+- Make the pull request description match the final diff and name every behavior change. Claim an issue is fixed only
+  if its reported cause is confirmed, and a speedup only with a JMH benchmark (see `src/core/src/jmh`).
+- Before adding a dependency, check its license and its transitive ones against
+  https://www.apache.org/legal/resolved.html, then run
+  `./gradlew :src:dist:verifyReleaseDependencies -PupdateExpectedJars`.
+- Name the AI tool in a commit message trailer.
